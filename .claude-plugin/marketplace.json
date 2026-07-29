@@ -1,0 +1,30 @@
+{
+  "name": "claude-skills",
+  "owner": {
+    "name": "Oliver Nürnberger"
+  },
+  "metadata": {
+    "description": "Websites als Markdown-Quellen einlesen und konzeptentwicklunge daraus ausarbeiten.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "site2vault",
+      "source": "./",
+      "description": "Ingests a website into a clean Markdown source folder via sitemap plus Defuddle or Obscura, without page content passing through the chat context.",
+      "version": "0.1.0",
+      "category": "research",
+      "keywords": ["crawl", "scrape", "markdown", "sitemap", "defuddle", "research"],
+      "skills": ["./skills/site2vault"]
+    },
+    {
+      "name": "konzeptentwicklung",
+      "source": "./",
+      "description": "Arbeitet konzeptentwicklunge aus, indem ein Grobkonzept gegen die Inhalte der Kundenwebseite geprueft und die Luecken sichtbar gemacht werden.",
+      "version": "0.1.0",
+      "category": "workflow",
+      "keywords": ["konzept", "briefing", "agentur", "pitch"],
+      "skills": ["./skills/konzeptentwicklung"]
+    }
+  ]
+}
