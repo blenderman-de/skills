@@ -1,4 +1,4 @@
-## blenderman-de/skills
+# blenderman-de/skills
 
 These skills follow the [Agent Skills specification](https://agentskills.io/specification) and therefore work in any compatible agent, including Claude Code, Codex and OpenCode.
 
@@ -46,7 +46,7 @@ Copy the contents of `skills/` to `.claude\skills\` inside the project, or to `%
 
 | Skills EN                       | Purpose                                                                                                             | Requirements                            |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| [site2vault](skills/site2vault) | Fetch a sitemap, filter it, store pages as Markdown with YAML frontmatter, without routing content through the chat | Node.js (loads deffudle), PowerShell, optionally Obscura |
+| [site2vault](skills/site2vault) | Fetch a sitemap, filter it, store pages as Markdown with YAML frontmatter, without routing content through the chat | Node.js (loads [defuddle](https://github.com/kepano/defuddle)), PowerShell, optionally Obscura |
 
 
 
