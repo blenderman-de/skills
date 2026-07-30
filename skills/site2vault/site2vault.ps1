@@ -85,14 +85,21 @@ function Get-SitemapUrls($Base, $Depth = 0) {
 
     $candidates = @()
     if ($Depth -eq 0) {
-        $robots = Get-Body "$Base/robots.txt"
+        # robots.txt liegt immer an der Domain-Root, auch wenn -Site einen
+        # Unterpfad wie /de enthaelt.
+        $uri = [uri]$Base
+        $root = "$($uri.Scheme)://$($uri.Host)"
+        $robots = Get-Body "$root/robots.txt"
         if ($robots) {
             foreach ($line in $robots -split "`n") {
                 if ($line -match '(?i)^\s*sitemap:\s*(\S+)') { $candidates += $Matches[1].Trim() }
             }
         }
         if (-not $candidates) {
-            $candidates = @("$Base/sitemap.xml", "$Base/sitemap_index.xml", "$Base/sitemap-index.xml")
+            $candidates = @("$root/sitemap.xml", "$root/sitemap_index.xml", "$root/sitemap-index.xml")
+            if ($Base -ne $root) {
+                $candidates += @("$Base/sitemap.xml", "$Base/sitemap_index.xml", "$Base/sitemap-index.xml")
+            }
         }
     } else {
         $candidates = @($Base)
