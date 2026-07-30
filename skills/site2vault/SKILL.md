@@ -34,10 +34,17 @@ summaries only after writing, and only from the files.
 
 ## Workflow
 
+**Always pass `-Out` as an absolute path.** `-Out` is resolved against the
+process's current directory, not the script's location. When this skill
+invokes the script, its own working directory is not guaranteed to match
+where the user expects the output, so a relative folder name can land in the
+wrong place. Build an absolute path first, e.g.
+`Join-Path (Get-Location) 'client-acme'`, and pass that.
+
 ### Step 1: build the URL list and agree on it
 
 ```powershell
-.\site2vault.ps1 https://client.com client-acme list
+.\site2vault.ps1 https://client.com C:\path\to\client-acme list
 ```
 
 This only writes `client-acme\urls.txt`. Read that list, show the user a
@@ -47,10 +54,16 @@ or should go. Never start the full crawl unasked.
 If no sitemap is found, write `urls.txt` by hand. Homepage plus main navigation
 is usually enough.
 
+Sitemap discovery already checks `robots.txt` first and only falls back to
+`/sitemap.xml` if no `Sitemap:` entry is listed there. This matters for
+multilingual or CMS-driven sites where the sitemap sits under a non-standard
+path (e.g. `/de/technical/sitemap.xml`) — `robots.txt` is usually the
+reliable source in that case, standard-path guessing is not.
+
 ### Step 2: crawl
 
 ```powershell
-.\site2vault.ps1 https://client.com client-acme use
+.\site2vault.ps1 https://client.com C:\path\to\client-acme use
 ```
 
 Failure modes and response:
